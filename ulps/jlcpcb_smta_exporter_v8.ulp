@@ -149,15 +149,23 @@ B.elements(E) if (E.populate && !is_dnp(E)) {
                 }
             }
 
-            if (layer_name_map[layer_choice] == "Bottom") {
+            string layer;
+            if (E.mirror) {
+                layer = "Bottom";
+            } else {
+                layer = "Top";
+            }
+
+            if (layer == "Bottom") {
               angle = (360 - angle);
               angle = angle + 180;
               angle = angle % 360;
             }
             real ang = angle;
+
             printf("%s,%5.2f,%5.2f,%s,%.1f\n",
                 E.name, u2mm(E.x), u2mm(E.y),
-                layer_name_map[layer_choice],
+                layer,
                 ang);
         }
     }
