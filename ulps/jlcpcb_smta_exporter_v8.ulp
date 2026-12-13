@@ -36,12 +36,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 // Date: 2021-06-18
 // Merged two improvements from DavidOb
 // Date: 2021-06-21
-// attribute name can be LCSC_PART or just LCSC, merged from upstream
+// attribute name can be LCSC_PART, LCSC_PART_NUMBER or just LCSC, merged from upstream
 // LCSC_ROT or LCSC_ROTATION for manually rotation has been added, merged from upstream
 
 // Note: trying to modify this to include THT components for Fusion 360.
 
-#usage "<b>JLCPCB BOM/CPL files generator</b>\n"
+#usage "<b>JLCPCB BOM/CPL files generator (for JLCPCB/LCSC)</b>\n"
        "<p>"
        "Generates BOM and CPL files for JLCPCB SMT assembly service"
        "https://jlcpcb.com/smt-assembly"
@@ -84,7 +84,7 @@ if (board) board(B) {
 int skipEmpty = 1;
 int includeTHT = 0;
 
-int result = dlgDialog("JLCPCB Exporter") {
+int result = dlgDialog("JLCPCB Exporter (LCSC)") {
   dlgVBoxLayout {
     dlgCheckBox("Skip parts with empty value", skipEmpty);
     dlgCheckBox("Include THT components", includeTHT);
@@ -196,7 +196,7 @@ B.elements(E) if (E.populate && !is_dnp(E)) {
 
             // get LCSC_PART value of a part
             E.attributes(A) {
-                if (A.name == "LCSC_PART" || A.name == "LCSC") {
+                if (A.name == "LCSC_PART_NUMBER" || A.name == "LCSC_PART" || A.name == "LCSC") {
                     //printf("%s", A.value);
                     E_LCSC_value = replace_commas(A.value);
                 }
@@ -221,7 +221,7 @@ B.elements(E) if (E.populate && !is_dnp(E)) {
 
             // get LCSC_PART value of a part
             E.attributes(A) {
-                if (A.name == "LCSC_PART" || A.name == "LCSC") {
+                if (A.name == "LCSC_PART_NUMBER" || A.name == "LCSC_PART" || A.name == "LCSC") {
                     current_lcscpart = replace_commas(A.value);
                 }
             }
