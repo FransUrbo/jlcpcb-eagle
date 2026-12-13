@@ -124,8 +124,8 @@ B.elements(E) if (E.populate && !is_dnp(E)) {
     string base_path = (output_dir + "/" +
         strsub(filename(B.name), 0, strlen(filename(B.name)) - 4));
 
-    string cpl_filename = base_path + "_cpl.csv";
-    string bom_filename = base_path + "_bom.csv";
+    string cpl_filename = base_path + "_cpl-lcsc.csv";
+    string bom_filename = base_path + "_bom-lcsc.csv";
 
     output(cpl_filename) {
         printf("Designator,Mid X,Mid Y,Layer,Rotation\n");

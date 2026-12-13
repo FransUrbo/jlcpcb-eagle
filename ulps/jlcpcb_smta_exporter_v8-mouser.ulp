@@ -121,8 +121,8 @@ if (board) board(B) {
     string base_path = (output_dir + "/" +
         strsub(filename(B.name), 0, strlen(filename(B.name)) - 4));
 
-    string cpl_filename = base_path + "_cpl.csv";
-    string bom_filename = base_path + "_bom.csv";
+    string cpl_filename = base_path + "_cpl-mouser.csv";
+    string bom_filename = base_path + "_bom-mouser.csv";
 
     output(cpl_filename) {
         printf("Designator,Mid X,Mid Y,Layer,Rotation\n");
